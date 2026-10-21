@@ -2044,6 +2044,43 @@ function FlexdriveOnboarding() {
     }
   }
 
+  // SFO/LAX market override: driving in another market
+  const OTHER_MARKET_CITIES = {
+    en: { LAX: "Los Angeles", SFO: "San Francisco" },
+    es: { LAX: "Los Ángeles", SFO: "San Francisco" },
+    ru: { LAX: "Лос-Анджелес", SFO: "Сан-Франциско" },
+    ar: { LAX: "لوس أنجلوس", SFO: "سان فرانسيسكو" },
+    fr: { LAX: "Los Angeles", SFO: "San Francisco" },
+    zh: { LAX: "洛杉矶", SFO: "旧金山" },
+    yue: { LAX: "洛杉磯", SFO: "三藩市" },
+  };
+  const OTHER_MARKET = {
+    en: { label: "Other Markets", title: "Driving in a different market", body: "If you drive your rental outside your home market — for example, you rent in **{home}** and drive to **{other}** — keep in mind: you may experience **extended wait times for service or repair approvals** due to market-specific restrictions. You may also risk being **without a vehicle for an extended period** while the vendor completes the necessary repairs or maintenance. Additionally, you may **incur charges for personal miles**, depending on the applicable policies and terms.", callout: "Driving in another market can mean longer repair waits, time without a vehicle, and personal mile charges" },
+    es: { label: "Otros Mercados", title: "Manejar en un mercado diferente", body: "Si manejas tu vehículo fuera de tu mercado — por ejemplo, rentas en **{home}** y manejas a **{other}** — ten en cuenta: puedes experimentar **tiempos de espera prolongados para aprobaciones de servicio o reparación** debido a restricciones específicas del mercado. También corres el riesgo de quedarte **sin vehículo por un período prolongado** mientras el proveedor completa las reparaciones o el mantenimiento necesarios. Además, puedes **incurrir en cargos por millas personales**, según las políticas y términos aplicables.", callout: "Manejar en otro mercado puede significar esperas más largas para reparaciones, tiempo sin vehículo y cargos por millas personales" },
+    ru: { label: "Другие Рынки", title: "Поездки на другом рынке", body: "Если вы выезжаете на арендованном автомобиле за пределы своего рынка — например, арендуете в городе **{home}** и едете в город **{other}** — учтите: возможны **длительные ожидания одобрения обслуживания или ремонта** из-за ограничений конкретного рынка. Вы также рискуете остаться **без автомобиля на длительный срок**, пока поставщик выполняет необходимый ремонт или обслуживание. Кроме того, могут быть **начислены сборы за личные мили** в соответствии с действующими правилами и условиями.", callout: "Поездки на другом рынке — это более долгий ремонт, время без автомобиля и сборы за личные мили" },
+    ar: { label: "أسواق أخرى", title: "القيادة في سوق مختلف", body: "إذا قدت سيارتك المستأجرة خارج سوقك — على سبيل المثال، استأجرت في **{home}** وقدت إلى **{other}** — ضع في اعتبارك: قد تواجه **فترات انتظار طويلة للموافقة على الخدمة أو الإصلاح** بسبب قيود خاصة بالسوق. كما قد تبقى **بدون سيارة لفترة طويلة** بينما يُكمل مزود الخدمة الإصلاحات أو الصيانة اللازمة. بالإضافة إلى ذلك، قد **تتحمل رسوماً على الأميال الشخصية** حسب السياسات والشروط المعمول بها.", callout: "القيادة في سوق آخر قد تعني انتظاراً أطول للإصلاح ووقتاً بدون سيارة ورسوم أميال شخصية" },
+    fr: { label: "Autres Marches", title: "Conduire dans un autre marche", body: "Si vous conduisez votre vehicule en dehors de votre marche — par exemple, vous louez a **{home}** et conduisez jusqu'a **{other}** — sachez que : vous pourriez subir des **delais prolonges pour les approbations d'entretien ou de reparation** en raison de restrictions propres au marche. Vous risquez aussi d'etre **sans vehicule pendant une periode prolongee** pendant que le fournisseur effectue les reparations ou l'entretien necessaires. De plus, des **frais de miles personnels** peuvent s'appliquer selon les politiques et conditions en vigueur.", callout: "Conduire dans un autre marche peut entrainer des reparations plus longues, du temps sans vehicule et des frais de miles personnels" },
+    zh: { label: "其他市场", title: "在其他市场驾驶", body: "如果您将租赁车辆开到您所在市场以外——例如，您在**{home}**租车并开到**{other}**——请注意：由于各市场的特定限制，**保养或维修审批可能需要更长的等待时间**。在供应商完成必要的维修或保养期间，您也可能**长时间没有车辆可用**。此外，根据适用的政策和条款，您可能会**产生个人里程费用**。", callout: "在其他市场驾驶可能意味着维修等待更久、无车可用及个人里程费用" },
+    yue: { label: "其他市場", title: "喺其他市場揸車", body: "如果你揸租嘅車離開你所屬嘅市場——例如，你喺**{home}**租車然後揸去**{other}**——請注意：由於各市場嘅特定限制，**保養或維修審批可能要等更耐**。喺供應商完成必要嘅維修或保養期間，你亦都可能**好長時間冇車用**。另外，根據適用嘅政策同條款，你可能會**產生個人里程費用**。", callout: "喺其他市場揸車可能代表維修要等更耐、冇車用同個人里程費用" },
+  };
+
+  if (market === "SFO" || market === "LAX") {
+    const om = OTHER_MARKET[lang] || OTHER_MARKET.en;
+    const cities = OTHER_MARKET_CITIES[lang] || OTHER_MARKET_CITIES.en;
+    const home = cities[market];
+    const other = cities[market === "SFO" ? "LAX" : "SFO"];
+    const body = om.body.replace("{home}", home).replace("{other}", other);
+    for (let i = 0; i < MODS.length; i++) {
+      const m = MODS[i];
+      if (m.id === "maintenance") {
+        const steps = [...m.steps];
+        const checkIdx = steps.findIndex((s) => s.type === "checkpoint");
+        steps.splice(checkIdx > -1 ? checkIdx : steps.length, 0, { type: "learn", label: om.label, title: om.title, body, callout: { icon: "", text: om.callout } });
+        MODS[i] = { ...m, steps };
+      }
+    }
+  }
+
   const t = (key) => (UI[lang] || UI.en)[key] || UI.en[key] || key;
   const mod = activeModuleIdx !== null ? MODS[activeModuleIdx] : null;
   const step = mod ? mod.steps[stepIdx] : null;
