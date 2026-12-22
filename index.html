@@ -1571,7 +1571,7 @@ function LearnCard({ step, accent, onNext, t }) {
       <h3 style={{ fontFamily: "'Source Sans Pro', sans-serif", fontSize: 21, fontWeight: 700, color: "#ffffff", margin: "0 0 14px", lineHeight: 1.35 }}>
         {step.title}
       </h3>
-      <p style={{ fontSize: 15, color: "#ffffffcc", lineHeight: 1.75, margin: "0 0 20px" }}>
+      <p style={{ fontSize: 15, color: "#ffffffcc", lineHeight: 1.75, margin: "0 0 20px", whiteSpace: "pre-line" }}>
         {parseBold(step.body)}
       </p>
       {step.callout && (
@@ -1599,7 +1599,7 @@ function VisualCard({ step, accent, onNext, t }) {
       <h3 style={{ fontFamily: "'Source Sans Pro', sans-serif", fontSize: 21, fontWeight: 700, color: "#ffffff", margin: "0 0 14px", lineHeight: 1.35 }}>
         {step.title}
       </h3>
-      <p style={{ fontSize: 15, color: "#ffffffcc", lineHeight: 1.75, margin: "0 0 20px" }}>
+      <p style={{ fontSize: 15, color: "#ffffffcc", lineHeight: 1.75, margin: "0 0 20px", whiteSpace: "pre-line" }}>
         {parseBold(step.body)}
       </p>
       {step.image && (
@@ -2076,6 +2076,29 @@ function FlexdriveOnboarding() {
         const steps = [...m.steps];
         const checkIdx = steps.findIndex((s) => s.type === "checkpoint");
         steps.splice(checkIdx > -1 ? checkIdx : steps.length, 0, { type: "learn", label: om.label, title: om.title, body, callout: { icon: "", text: om.callout } });
+        MODS[i] = { ...m, steps };
+      }
+    }
+  }
+
+  // ALL markets: tolls, citations & violations slide (Damage module)
+  const TOLLS_SLIDE = {
+    en: { label: "Tolls & Citations", title: "You're responsible for tolls, citations & violations", body: "As a rental driver, you are **responsible for all tolls, citations, and violations** incurred during your rental period. This includes, but is not limited to:\n• **Toll charges**, including FasTrak and other electronic toll lanes\n• **Parking citations**\n• **Camera-enforced violations**, including speed and red-light camera citations\n• **Any other citations or violations**, including those issued by law enforcement\nAny applicable **processing fees** will also be charged to you.", callout: "Tolls, tickets and camera citations + processing fees are charged to you" },
+    es: { label: "Peajes y Multas", title: "Eres responsable de peajes, multas e infracciones", body: "Como conductor de alquiler, eres **responsable de todos los peajes, multas e infracciones** ocurridos durante tu período de alquiler. Esto incluye, entre otros:\n• **Cargos de peaje**, incluidos FasTrak y otros carriles de peaje electrónico\n• **Multas de estacionamiento**\n• **Infracciones captadas por cámara**, incluidas multas por exceso de velocidad y por pasarse el semáforo en rojo\n• **Cualquier otra multa o infracción**, incluidas las emitidas por las autoridades\nCualquier **cargo de procesamiento** aplicable también se te cobrará.", callout: "Peajes, multas y citaciones por cámara + cargos de procesamiento se te cobran a ti" },
+    ru: { label: "Платные дороги и штрафы", title: "Вы отвечаете за платные дороги, штрафы и нарушения", body: "Как водитель арендованного автомобиля, вы **несёте ответственность за все платные дороги, штрафы и нарушения**, совершённые в период аренды. Это включает, но не ограничивается:\n• **Оплатой платных дорог**, включая FasTrak и другие электронные платные полосы\n• **Штрафами за парковку**\n• **Нарушениями, зафиксированными камерами**, включая превышение скорости и проезд на красный свет\n• **Любыми другими штрафами или нарушениями**, включая выписанные правоохранительными органами\nВсе применимые **сборы за обработку** также будут списаны с вас.", callout: "Платные дороги, штрафы и нарушения с камер + сборы за обработку оплачиваете вы" },
+    ar: { label: "الرسوم والمخالفات", title: "أنت مسؤول عن رسوم الطرق والمخالفات", body: "بصفتك سائقاً مستأجراً، أنت **مسؤول عن جميع رسوم الطرق والمخالفات والانتهاكات** التي تحدث خلال فترة الإيجار. ويشمل ذلك على سبيل المثال لا الحصر:\n• **رسوم الطرق**، بما في ذلك FasTrak وممرات الرسوم الإلكترونية الأخرى\n• **مخالفات الوقوف**\n• **المخالفات المسجلة بالكاميرات**، بما في ذلك مخالفات السرعة وتجاوز الإشارة الحمراء\n• **أي مخالفات أو انتهاكات أخرى**، بما في ذلك الصادرة عن جهات إنفاذ القانون\nكما ستُحمَّل أي **رسوم معالجة** مطبقة عليك.", callout: "رسوم الطرق والمخالفات ومخالفات الكاميرات + رسوم المعالجة تُحمَّل عليك" },
+    fr: { label: "Peages et Amendes", title: "Vous etes responsable des peages, amendes et infractions", body: "En tant que chauffeur locataire, vous etes **responsable de tous les peages, amendes et infractions** encourus pendant votre periode de location. Cela comprend, sans s'y limiter :\n• **Les frais de peage**, y compris FasTrak et les autres voies de peage electronique\n• **Les contraventions de stationnement**\n• **Les infractions relevees par camera**, y compris les exces de vitesse et les feux rouges\n• **Toute autre amende ou infraction**, y compris celles emises par les forces de l'ordre\nTous les **frais de traitement** applicables vous seront egalement factures.", callout: "Peages, amendes et infractions par camera + frais de traitement sont a votre charge" },
+    zh: { label: "通行费与罚单", title: "您需承担通行费、罚单及违章责任", body: "作为租车司机，您需**承担租赁期间产生的所有通行费、罚单和违章**。包括但不限于：\n• **通行费**，包括FasTrak及其他电子收费车道\n• **停车罚单**\n• **电子摄像违章**，包括超速和闯红灯摄像罚单\n• **任何其他罚单或违章**，包括执法部门开具的罚单\n所有适用的**手续费**也将由您承担。", callout: "通行费、罚单、摄像违章 + 手续费均由您承担" },
+    yue: { label: "路費同罰單", title: "你要負責路費、罰單同違例", body: "作為租車司機，你要**負責租賃期間產生嘅所有路費、罰單同違例**。包括但唔限於：\n• **路費**，包括FasTrak同其他電子收費車道\n• **泊車罰單**\n• **影相違例**，包括超速同衝紅燈影相罰單\n• **任何其他罰單或違例**，包括執法部門發出嘅罰單\n所有適用嘅**手續費**都會由你承擔。", callout: "路費、罰單、影相違例 + 手續費全部由你承擔" },
+  };
+  {
+    const ts = TOLLS_SLIDE[lang] || TOLLS_SLIDE.en;
+    for (let i = 0; i < MODS.length; i++) {
+      const m = MODS[i];
+      if (m.id === "damage") {
+        const steps = [...m.steps];
+        const checkIdx = steps.findIndex((s) => s.type === "checkpoint");
+        steps.splice(checkIdx > -1 ? checkIdx : steps.length, 0, { type: "learn", label: ts.label, title: ts.title, body: ts.body, callout: { icon: "", text: ts.callout } });
         MODS[i] = { ...m, steps };
       }
     }
